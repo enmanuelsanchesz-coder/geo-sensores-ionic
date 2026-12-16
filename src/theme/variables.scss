@@ -1,0 +1,80 @@
+// Paleta de Geo Sensores: colores vivos en lugar de los de Ionic por defecto.
+// https://ionicframework.com/docs/theming/colors
+// Este archivo se carga después de global.scss, así que también rige en modo oscuro.
+
+:root {
+  // Índigo eléctrico
+  --ion-color-primary: #5b5bf7;
+  --ion-color-primary-rgb: 91, 91, 247;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #5050d9;
+  --ion-color-primary-tint: #6b6bf8;
+
+  // Turquesa
+  --ion-color-secondary: #0fb5a6;
+  --ion-color-secondary-rgb: 15, 181, 166;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #0d9f92;
+  --ion-color-secondary-tint: #27bcaf;
+
+  // Fucsia
+  --ion-color-tertiary: #c026d3;
+  --ion-color-tertiary-rgb: 192, 38, 211;
+  --ion-color-tertiary-contrast: #ffffff;
+  --ion-color-tertiary-contrast-rgb: 255, 255, 255;
+  --ion-color-tertiary-shade: #a921ba;
+  --ion-color-tertiary-tint: #c63cd7;
+
+  // Verde esmeralda
+  --ion-color-success: #16a34a;
+  --ion-color-success-rgb: 22, 163, 74;
+  --ion-color-success-contrast: #ffffff;
+  --ion-color-success-contrast-rgb: 255, 255, 255;
+  --ion-color-success-shade: #138f41;
+  --ion-color-success-tint: #2dac5c;
+
+  // Ámbar
+  --ion-color-warning: #f59e0b;
+  --ion-color-warning-rgb: 245, 158, 11;
+  --ion-color-warning-contrast: #1f1300;
+  --ion-color-warning-contrast-rgb: 31, 19, 0;
+  --ion-color-warning-shade: #d88b0a;
+  --ion-color-warning-tint: #f6a823;
+
+  // Rosa coral
+  --ion-color-danger: #e11d48;
+  --ion-color-danger-rgb: 225, 29, 72;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #c61a3f;
+  --ion-color-danger-tint: #e4345a;
+
+  // Acento por defecto (se redefine por pantalla más abajo)
+  --accent-1: #5b5bf7;
+  --accent-2: #a855f7;
+  --accent-rgb: 91, 91, 247;
+}
+
+// Cada pestaña tiene su propio degradado de acento.
+app-ubicacion {
+  --accent-1: #4f46e5;
+  --accent-2: #a855f7;
+  --accent-rgb: 99, 82, 240;
+}
+app-mapa {
+  --accent-1: #0ea5e9;
+  --accent-2: #14b8a6;
+  --accent-rgb: 14, 165, 233;
+}
+app-geocerca {
+  --accent-1: #f97316;
+  --accent-2: #ec4899;
+  --accent-rgb: 244, 96, 96;
+}
+app-sensores {
+  --accent-1: #8b5cf6;
+  --accent-2: #ec4899;
+  --accent-rgb: 168, 85, 247;
+}

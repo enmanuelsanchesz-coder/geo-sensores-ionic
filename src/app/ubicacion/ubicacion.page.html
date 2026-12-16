@@ -1,0 +1,105 @@
+<ion-header class="hero-header">
+  <ion-toolbar class="hero-toolbar">
+    <ion-title>Mi ubicación</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding page-bg">
+  <div class="radar-wrap" aria-hidden="true">
+    <div
+      class="radar"
+      [class.radar--scan]="loc.loading()"
+      [class.radar--found]="radarState() === 'found'"
+      [class.radar--error]="radarState() === 'error'"
+    >
+      <span class="radar__ring"></span>
+      <span class="radar__ring"></span>
+      <span class="radar__ring"></span>
+      <span class="radar__sweep"></span>
+      <div class="radar__core">
+        <ion-icon
+          [name]="radarState() === 'found' ? 'location' : radarState() === 'error' ? 'alert' : 'navigate'"
+        ></ion-icon>
+      </div>
+    </div>
+    <p class="radar-caption">{{ radarCaption() }}</p>
+  </div>
+
+  <ion-button class="cta" expand="block" size="large" (click)="locate()" [disabled]="loc.loading()">
+    @if (loc.loading()) {
+    <ion-spinner name="crescent" slot="start"></ion-spinner>
+    Obteniendo ubicación… } @else {
+    <ion-icon name="locate-outline" slot="start" aria-hidden="true"></ion-icon>
+    Obtener ubicación }
+  </ion-button>
+
+  <app-geo-error-card [error]="loc.error()" (retry)="locate()" (dismiss)="loc.clearError()" />
+
+  @if (loc.position(); as p) {
+  <ion-card>
+    <ion-card-header>
+      <ion-card-subtitle>Lectura del {{ p.timestamp | date: 'dd/MM/yyyy HH:mm:ss' }}</ion-card-subtitle>
+      <ion-card-title>Posición actual</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <!-- El @for con la marca de tiempo recrea la cuadrícula y repite la animación en cada lectura -->
+      @for (t of [p.timestamp]; track t) {
+      <div class="coord-grid">
+        <div class="coord coord--lat">
+          <span class="coord__label">Latitud</span>
+          <span class="coord__value">{{ p.coords.latitude | number: '1.6-6' }}°</span>
+        </div>
+        <div class="coord coord--lng">
+          <span class="coord__label">Longitud</span>
+          <span class="coord__value">{{ p.coords.longitude | number: '1.6-6' }}°</span>
+        </div>
+        <div class="coord coord--wide" [class]="'coord--' + accuracyLabel(p.coords.accuracy).color">
+          <span class="coord__label">Precisión</span>
+          <span class="coord__value">
+            ± {{ p.coords.accuracy | number: '1.0-1' }} m
+            <ion-badge>{{ accuracyLabel(p.coords.accuracy).text }}</ion-badge>
+          </span>
+        </div>
+      </div>
+      }
+    </ion-card-content>
+
+    <ion-list lines="inset" class="detail-list">
+      <ion-item>
+        <span class="icon-chip icon-chip--teal" slot="start"><ion-icon name="trending-up-outline"></ion-icon></span>
+        <ion-label>Altitud</ion-label>
+        <ion-note slot="end">{{ optional(p.coords.altitude, 1, ' m') }}</ion-note>
+      </ion-item>
+      <ion-item>
+        <span class="icon-chip icon-chip--orange" slot="start"><ion-icon name="speedometer-outline"></ion-icon></span>
+        <ion-label>Velocidad</ion-label>
+        <ion-note slot="end">{{ optional(p.coords.speed, 1, ' km/h', 3.6) }}</ion-note>
+      </ion-item>
+      <ion-item lines="none">
+        <span class="icon-chip icon-chip--violet" slot="start"><ion-icon name="compass-outline"></ion-icon></span>
+        <ion-label>Rumbo</ion-label>
+        <ion-note slot="end">{{ optional(p.coords.heading, 0, '°') }}</ion-note>
+      </ion-item>
+    </ion-list>
+  </ion-card>
+  }
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-subtitle>Permiso de ubicación</ion-card-subtitle>
+      <ion-card-title class="row-between">
+        <span class="card-title-icon">
+          <span class="icon-chip"><ion-icon name="shield-checkmark-outline" aria-hidden="true"></ion-icon></span>
+          Estado
+        </span>
+        <ion-badge [color]="permissionColor(loc.permission())">{{ permissionText(loc.permission()) }}</ion-badge>
+      </ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <p>Plataforma: <strong>{{ loc.platform }}</strong></p>
+      @if (loc.permission() !== 'granted') {
+      <ion-button size="small" fill="outline" (click)="requestPermission()">Solicitar permiso</ion-button>
+      }
+    </ion-card-content>
+  </ion-card>
+</ion-content>

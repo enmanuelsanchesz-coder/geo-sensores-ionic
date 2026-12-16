@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Geo Sensores</string>
+    <string name="title_activity_main">Geo Sensores</string>
+    <string name="package_name">com.unidad6.geosensores</string>
+    <string name="custom_url_scheme">com.unidad6.geosensores</string>
+</resources>

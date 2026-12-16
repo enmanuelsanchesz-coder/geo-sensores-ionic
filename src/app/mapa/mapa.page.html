@@ -1,0 +1,51 @@
+<ion-header class="hero-header">
+  <ion-toolbar class="hero-toolbar">
+    <ion-title>Mapa y rastreo</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="clearRoute()" [disabled]="loc.track().length === 0" aria-label="Borrar ruta">
+        <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [scrollY]="false">
+  <div #map class="map"></div>
+
+  <div class="map-overlay map-overlay--top">
+    <div class="status-pill" [class.status-pill--live]="loc.watching()">
+      <span class="dot"></span>
+      {{ loc.watching() ? 'Rastreo activo (watchPosition)' : 'Rastreo detenido' }}
+    </div>
+
+    @if (loc.position(); as p) {
+    <div class="info-panel">
+      <div><span>Lat</span>{{ p.coords.latitude | number: '1.6-6' }}</div>
+      <div><span>Lng</span>{{ p.coords.longitude | number: '1.6-6' }}</div>
+      <div><span>Precisión</span>± {{ p.coords.accuracy | number: '1.0-0' }} m</div>
+      <div><span>Lecturas</span>{{ loc.updates() }}</div>
+      <div><span>Puntos ruta</span>{{ loc.track().length }}</div>
+      <div class="stat-hot"><span>Recorrido</span>{{ formatDistance(loc.distanceTraveled()) }}</div>
+    </div>
+    }
+
+    <app-geo-error-card [error]="loc.error()" (retry)="retry()" (dismiss)="loc.clearError()" />
+  </div>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button
+      class="fab-track"
+      [class.fab-track--live]="loc.watching()"
+      (click)="toggleTracking()"
+      [attr.aria-label]="loc.watching() ? 'Detener rastreo' : 'Iniciar rastreo'"
+    >
+      <ion-icon [name]="loc.watching() ? 'pause' : 'play'"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
+  <ion-fab vertical="bottom" horizontal="start" slot="fixed">
+    <ion-fab-button color="light" size="small" (click)="recenter()" aria-label="Centrar en mi ubicación">
+      <ion-icon name="locate" [color]="follow() ? 'primary' : 'medium'"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

@@ -1,0 +1,881 @@
+/*
+ * App Global CSS
+ * ----------------------------------------------------------------------------
+ * Put style rules here that you want to apply globally. These styles are for
+ * the entire app and not just one component. Additionally, this file can be
+ * used as an entry point to import other CSS/Sass files to be included in the
+ * output CSS.
+ * For more information on global stylesheets, visit the documentation:
+ * https://ionicframework.com/docs/layout/global-stylesheets
+ */
+
+/* Core CSS required for Ionic components to work properly */
+@import "@ionic/angular/css/core.css";
+
+/* Basic CSS for apps built with Ionic */
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+/* Optional CSS utils that can be commented out */
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+/**
+ * Ionic Dark Mode
+ * -----------------------------------------------------
+ * For more info, please see:
+ * https://ionicframework.com/docs/theming/dark-mode
+ */
+
+/* @import "@ionic/angular/css/palettes/dark.always.css"; */
+/* @import "@ionic/angular/css/palettes/dark.class.css"; */
+@import '@ionic/angular/css/palettes/dark.system.css';
+
+/* ============================================================
+ * Geo Sensores — estilos compartidos
+ * Los colores de acento (--accent-1, --accent-2, --accent-rgb) cambian según
+ * la pestaña: ver src/theme/variables.scss.
+ * ========================================================== */
+
+// Degradados reutilizables
+$grad-go: linear-gradient(120deg, #16a34a, #14b8a6);
+$grad-stop: linear-gradient(120deg, #e11d48, #f97316);
+$grad-accent: linear-gradient(120deg, var(--accent-1), var(--accent-2));
+
+/* --- Encabezado, fondo y barra de pestañas --- */
+ion-toolbar.hero-toolbar {
+  --background: #{$grad-accent};
+  --color: #fff;
+  --border-width: 0;
+  ion-title {
+    font-weight: 800;
+    letter-spacing: 0.2px;
+  }
+  ion-button {
+    --color: #fff;
+  }
+}
+ion-header.hero-header {
+  box-shadow: 0 8px 24px -10px rgba(var(--accent-rgb), 0.8);
+  &::after {
+    display: none;
+  }
+}
+
+.page-bg {
+  --background: radial-gradient(130% 50% at 50% -8%, rgba(var(--accent-rgb), 0.2), transparent 62%),
+    var(--ion-background-color, #fff);
+}
+
+ion-tab-bar {
+  --border: 0;
+  height: 66px;
+  box-shadow: 0 -8px 24px -12px rgba(30, 30, 80, 0.25);
+}
+ion-tab-button {
+  --color: var(--ion-color-medium);
+  --color-selected: var(--tab-accent);
+  ion-icon {
+    padding: 4px 18px;
+    border-radius: 999px;
+    transition:
+      background 0.25s,
+      transform 0.25s;
+  }
+  &.tab-selected {
+    ion-icon {
+      background: color-mix(in srgb, var(--tab-accent) 16%, transparent);
+      transform: translateY(-1px) scale(1.05);
+    }
+    ion-label {
+      font-weight: 700;
+    }
+  }
+  &[tab='ubicacion'] {
+    --tab-accent: #6352f0;
+  }
+  &[tab='mapa'] {
+    --tab-accent: #0ea5e9;
+  }
+  &[tab='geocerca'] {
+    --tab-accent: #f43f5e;
+  }
+  &[tab='sensores'] {
+    --tab-accent: #a855f7;
+  }
+}
+
+/* --- Tarjetas --- */
+ion-card {
+  border-radius: 20px;
+  box-shadow:
+    0 12px 30px -16px rgba(var(--accent-rgb, 91, 91, 247), 0.55),
+    0 2px 6px rgba(0, 0, 0, 0.05);
+  animation: rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@for $i from 2 through 6 {
+  ion-content > ion-card:nth-of-type(#{$i}) {
+    animation-delay: #{($i - 1) * 0.06}s;
+  }
+}
+ion-card-subtitle {
+  color: var(--accent-1);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+.card-title-icon {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Iconos dentro de una "pastilla" de color */
+.icon-chip {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  color: #fff;
+  font-size: 20px;
+  background: $grad-accent;
+  box-shadow: 0 6px 14px -6px rgba(var(--accent-rgb), 0.9);
+  &--teal {
+    background: linear-gradient(135deg, #14b8a6, #0ea5e9);
+  }
+  &--orange {
+    background: linear-gradient(135deg, #f97316, #f43f5e);
+  }
+  &--violet {
+    background: linear-gradient(135deg, #8b5cf6, #ec4899);
+  }
+  &--green {
+    background: linear-gradient(135deg, #16a34a, #84cc16);
+  }
+  &--blue {
+    background: linear-gradient(135deg, #3b82f6, #6366f1);
+  }
+}
+
+/* --- Botones principales --- */
+ion-button.cta {
+  --background: #{$grad-accent};
+  --background-activated: var(--accent-1);
+  --background-hover: var(--accent-1);
+  --border-radius: 18px;
+  --box-shadow: 0 12px 26px -10px rgba(var(--accent-rgb), 0.9);
+  min-height: 56px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  &--go {
+    --background: #{$grad-go};
+    --box-shadow: 0 12px 26px -10px rgba(22, 163, 74, 0.8);
+  }
+  &--stop {
+    --background: #{$grad-stop};
+    --box-shadow: 0 12px 26px -10px rgba(225, 29, 72, 0.8);
+  }
+  &--small {
+    min-height: 40px;
+    --border-radius: 14px;
+  }
+}
+
+.row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--ion-color-medium);
+  margin-top: 8px;
+}
+
+ion-badge {
+  --padding-start: 10px;
+  --padding-end: 10px;
+  --padding-top: 5px;
+  --padding-bottom: 5px;
+  border-radius: 999px;
+}
+
+/* --- Tarjeta de error --- */
+ion-card.geo-error {
+  background: linear-gradient(135deg, #e11d48, #f97316);
+  box-shadow: 0 14px 30px -14px rgba(225, 29, 72, 0.9);
+  animation:
+    rise 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both,
+    nudge 0.5s 0.35s;
+  ion-card-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1.1rem;
+    font-weight: 800;
+  }
+  .hint {
+    margin-top: 6px;
+    opacity: 0.92;
+    font-size: 0.85rem;
+  }
+  .code {
+    font-family: monospace;
+    font-size: 0.75rem;
+    opacity: 0.85;
+  }
+}
+
+/* --- Ubicación: radar --- */
+.radar-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 8px 0 18px;
+}
+.radar {
+  position: relative;
+  width: 168px;
+  height: 168px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background:
+    repeating-radial-gradient(circle, transparent 0 27px, rgba(var(--accent-rgb), 0.22) 27px 28px),
+    radial-gradient(circle, rgba(var(--accent-rgb), 0.16), rgba(var(--accent-rgb), 0.04) 70%);
+  overflow: hidden;
+
+  &__sweep {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, rgba(var(--accent-rgb), 0.55), transparent 28%);
+    opacity: 0;
+  }
+  &__ring {
+    position: absolute;
+    inset: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    border: 2px solid rgba(var(--accent-rgb), 0.7);
+    opacity: 0;
+  }
+  &__core {
+    position: relative;
+    z-index: 1;
+    width: 74px;
+    height: 74px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-size: 34px;
+    background: $grad-accent;
+    box-shadow:
+      0 0 0 8px rgba(var(--accent-rgb), 0.15),
+      0 14px 30px -8px rgba(var(--accent-rgb), 0.9);
+    animation: breathe 3s ease-in-out infinite;
+  }
+
+  &--scan {
+    .radar__sweep {
+      opacity: 1;
+      animation: spin 1.4s linear infinite;
+    }
+    .radar__ring {
+      animation: wave 1.8s ease-out infinite;
+      &:nth-child(2) {
+        animation-delay: 0.6s;
+      }
+      &:nth-child(3) {
+        animation-delay: 1.2s;
+      }
+    }
+  }
+  &--error .radar__core {
+    background: $grad-stop;
+    box-shadow:
+      0 0 0 8px rgba(225, 29, 72, 0.18),
+      0 14px 30px -8px rgba(225, 29, 72, 0.9);
+    animation: nudge 0.5s;
+  }
+  &--found .radar__core {
+    background: $grad-go;
+    box-shadow:
+      0 0 0 8px rgba(22, 163, 74, 0.18),
+      0 14px 30px -8px rgba(22, 163, 74, 0.9);
+    animation: drop 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+  }
+}
+.radar-caption {
+  margin: 10px 0 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ion-color-medium);
+  text-align: center;
+}
+
+/* --- Ubicación: casillas de coordenadas --- */
+.coord-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  animation: pop 0.45s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+.coord {
+  display: flex;
+  flex-direction: column;
+  padding: 14px;
+  border-radius: 16px;
+  color: #fff;
+  background: $grad-accent;
+  box-shadow: 0 10px 22px -14px rgba(0, 0, 0, 0.6);
+  &--lat {
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  }
+  &--lng {
+    background: linear-gradient(135deg, #db2777, #f97316);
+  }
+  &--success {
+    background: linear-gradient(135deg, #16a34a, #14b8a6);
+  }
+  &--primary {
+    background: linear-gradient(135deg, #0ea5e9, #6366f1);
+  }
+  &--warning {
+    background: linear-gradient(135deg, #f59e0b, #f97316);
+  }
+  &--danger {
+    background: linear-gradient(135deg, #e11d48, #f97316);
+  }
+  &--wide {
+    grid-column: span 2;
+  }
+  &__label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.85;
+  }
+  &__value {
+    font-size: 1.35rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  ion-badge {
+    --background: rgba(255, 255, 255, 0.25);
+    --color: #fff;
+    font-size: 0.75rem;
+  }
+}
+.detail-list ion-item {
+  --background: transparent;
+  ion-note {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--ion-text-color);
+  }
+  .icon-chip {
+    margin-inline-end: 12px;
+    width: 32px;
+    height: 32px;
+    font-size: 17px;
+  }
+}
+
+/* --- Mapas --- */
+.map {
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  &--half {
+    height: 45vh;
+  }
+}
+.map-overlay {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  z-index: 500;
+  pointer-events: none;
+  > * {
+    pointer-events: auto;
+  }
+  &--top {
+    top: 10px;
+  }
+}
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(30, 30, 50, 0.78);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  box-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.6);
+  transition: background 0.3s;
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #9ca3af;
+  }
+  &--live {
+    background: $grad-go;
+    .dot {
+      background: #fff;
+      animation: beacon 1.2s infinite;
+    }
+  }
+}
+.info-panel {
+  margin-top: 8px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px 10px;
+  padding: 10px 12px;
+  border-radius: 18px;
+  background: rgba(var(--ion-background-color-rgb, 255, 255, 255), 0.78);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  color: var(--ion-text-color);
+  font-size: 0.85rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.45);
+  span {
+    display: block;
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-1);
+  }
+  .stat-hot {
+    color: #c026d3;
+  }
+}
+
+ion-fab-button.fab-track {
+  --background: #{$grad-go};
+  --background-activated: #16a34a;
+  --box-shadow: 0 12px 24px -8px rgba(22, 163, 74, 0.9);
+  border-radius: 50%;
+  &.fab-track--live {
+    --background: #{$grad-stop};
+    --background-activated: #e11d48;
+    --box-shadow: 0 12px 24px -8px rgba(225, 29, 72, 0.9);
+    animation: glow 1.6s ease-out infinite;
+  }
+}
+
+.user-marker {
+  position: relative;
+  &__dot,
+  &__pulse {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+  }
+  &__dot {
+    inset: 3px;
+    background: linear-gradient(135deg, #0ea5e9, #6366f1);
+    border: 3px solid #fff;
+    box-shadow: 0 0 8px rgba(14, 165, 233, 0.8);
+  }
+  &__pulse {
+    background: rgba(14, 165, 233, 0.45);
+    animation: ping 1.6s ease-out infinite;
+  }
+}
+.pin-marker span {
+  display: block;
+  width: 28px;
+  height: 28px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  border: 3px solid #fff;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
+}
+
+/* --- Geocerca --- */
+.fence-status {
+  margin: 14px 0;
+  padding: 14px 16px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #fff;
+  animation: pop 0.4s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+  > ion-icon {
+    flex: none;
+    font-size: 34px;
+  }
+  strong {
+    display: block;
+    font-size: 1.15rem;
+    font-weight: 800;
+  }
+  span {
+    font-size: 0.85rem;
+    opacity: 0.95;
+  }
+  &--in {
+    background: $grad-go;
+    box-shadow: 0 14px 28px -14px rgba(22, 163, 74, 0.95);
+    > ion-icon {
+      animation: heartbeat 1.4s ease-in-out infinite;
+    }
+  }
+  &--out {
+    background: $grad-stop;
+    box-shadow: 0 14px 28px -14px rgba(225, 29, 72, 0.95);
+  }
+}
+ion-segment.accent-segment {
+  --background: rgba(var(--accent-rgb), 0.1);
+  border-radius: 14px;
+  ion-segment-button {
+    --color-checked: var(--accent-2);
+    --indicator-color: var(--accent-2);
+    font-weight: 700;
+  }
+}
+ion-range.accent-range {
+  --bar-background: rgba(var(--accent-rgb), 0.2);
+  --bar-background-active: var(--accent-2);
+  --bar-height: 6px;
+  --bar-border-radius: 6px;
+  --knob-background: var(--accent-1);
+  --knob-size: 24px;
+  --pin-background: var(--accent-2);
+  ion-note {
+    font-weight: 800;
+    color: var(--accent-2);
+  }
+}
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+  ion-button[fill='outline'] {
+    --border-color: var(--accent-2);
+    --color: var(--accent-2);
+    --border-radius: 14px;
+    --border-width: 2px;
+    font-weight: 700;
+  }
+}
+.test-result {
+  --background: rgba(var(--accent-rgb), 0.1);
+  border-radius: 16px;
+  margin: 8px 0;
+}
+.events-list {
+  background: transparent;
+  ion-list-header {
+    font-weight: 800;
+  }
+}
+.event-item {
+  --background: transparent;
+  border-left: 4px solid;
+  border-radius: 12px;
+  margin: 6px 0;
+  animation: slide-in 0.35s ease-out both;
+  &--enter {
+    border-color: #16a34a;
+    background: rgba(22, 163, 74, 0.08);
+  }
+  &--exit {
+    border-color: #f97316;
+    background: rgba(249, 115, 22, 0.1);
+  }
+}
+
+/* --- Sensores --- */
+.sample-rate {
+  display: block;
+  width: fit-content;
+  margin: 8px auto;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(var(--accent-rgb), 0.12);
+  color: var(--accent-1);
+  font-size: 0.8rem;
+  font-weight: 700;
+  .live-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 6px;
+    border-radius: 50%;
+    background: #16a34a;
+    animation: beacon 1.2s infinite;
+  }
+}
+.axis {
+  --axis-color: var(--ion-color-primary);
+  display: grid;
+  grid-template-columns: 24px 1fr 64px;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0;
+  &--x {
+    --axis-color: #f43f5e;
+  }
+  &--y {
+    --axis-color: #16a34a;
+  }
+  &--z {
+    --axis-color: #3b82f6;
+  }
+  &--alpha {
+    --axis-color: #f97316;
+  }
+  &--beta {
+    --axis-color: #14b8a6;
+  }
+  &--gamma {
+    --axis-color: #a855f7;
+  }
+  &__name {
+    font-weight: 800;
+    color: var(--axis-color);
+  }
+  &__track {
+    position: relative;
+    height: 14px;
+    border-radius: 7px;
+    background: color-mix(in srgb, var(--axis-color) 14%, transparent);
+    &::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: -3px;
+      bottom: -3px;
+      width: 2px;
+      border-radius: 1px;
+      background: color-mix(in srgb, var(--axis-color) 60%, transparent);
+    }
+  }
+  &__bar {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    border-radius: 7px;
+    background: var(--axis-color);
+    box-shadow: 0 0 10px color-mix(in srgb, var(--axis-color) 70%, transparent);
+    transition: all 0.1s linear;
+  }
+  &__value {
+    text-align: right;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+}
+.magnitude {
+  margin-top: 10px;
+  strong {
+    font-size: 1.05rem;
+    background: $grad-accent;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+.shake-count {
+  font-size: 2.6rem;
+  font-weight: 900;
+  line-height: 1;
+  background: linear-gradient(120deg, #f97316, #ec4899);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.shake {
+  animation: shake 0.4s;
+  background: linear-gradient(135deg, #fde68a, #fbcfe8);
+}
+@keyframes shake {
+  25% {
+    transform: translateX(-8px) rotate(-1deg);
+  }
+  75% {
+    transform: translateX(8px) rotate(1deg);
+  }
+}
+.level-wrap {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.level {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 40%, #ccfbf1, #5eead4 70%, #14b8a6);
+  border: 4px solid #fff;
+  box-shadow:
+    0 0 0 3px rgba(20, 184, 166, 0.35),
+    inset 0 6px 16px rgba(0, 0, 0, 0.15),
+    0 14px 28px -14px rgba(20, 184, 166, 0.9);
+  overflow: hidden;
+  &__cross {
+    position: absolute;
+    inset: 50% 0 auto;
+    height: 1px;
+    background: rgba(0, 0, 0, 0.25);
+    &::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: -90px;
+      width: 1px;
+      height: 180px;
+      background: rgba(0, 0, 0, 0.25);
+    }
+  }
+  &__bubble {
+    position: absolute;
+    left: 70px;
+    top: 70px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #fff, #a7f3d0 60%, #34d399);
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+    transition: transform 0.1s linear;
+  }
+}
+.level-data p {
+  margin: 4px 0;
+}
+.tap-hint {
+  margin: 8px 0 4px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent-1);
+}
+
+/* --- Animaciones --- */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+}
+@keyframes nudge {
+  20%,
+  60% {
+    transform: translateX(-5px);
+  }
+  40%,
+  80% {
+    transform: translateX(5px);
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes wave {
+  from {
+    inset: 50%;
+    opacity: 0.9;
+  }
+  to {
+    inset: 0;
+    opacity: 0;
+  }
+}
+@keyframes breathe {
+  50% {
+    transform: scale(1.06);
+  }
+}
+@keyframes drop {
+  from {
+    transform: translateY(-30px) scale(0.6);
+    opacity: 0;
+  }
+}
+@keyframes heartbeat {
+  0%,
+  40%,
+  100% {
+    transform: scale(1);
+  }
+  20% {
+    transform: scale(1.18);
+  }
+}
+@keyframes glow {
+  from {
+    box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.55);
+  }
+  to {
+    box-shadow: 0 0 0 18px rgba(225, 29, 72, 0);
+  }
+}
+@keyframes ping {
+  from {
+    transform: scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+@keyframes beacon {
+  50% {
+    opacity: 0.35;
+    transform: scale(0.8);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

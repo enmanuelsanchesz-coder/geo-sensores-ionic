@@ -1,0 +1,111 @@
+<ion-header class="hero-header">
+  <ion-toolbar class="hero-toolbar">
+    <ion-title>Geocerca (Haversine)</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="page-bg">
+  <div #map class="map map--half"></div>
+
+  <div class="ion-padding-horizontal">
+    <app-geo-error-card [error]="loc.error()" (retry)="retry()" (dismiss)="loc.clearError()" />
+
+    @if (userResult(); as r) {
+    <!-- track en r.inside: la tarjeta se recrea (y anima) solo al cruzar el borde -->
+    @for (inside of [r.inside]; track inside) {
+    <div class="fence-status" [class.fence-status--in]="r.inside" [class.fence-status--out]="!r.inside">
+      <ion-icon [name]="r.inside ? 'shield-checkmark' : 'warning'" aria-hidden="true"></ion-icon>
+      <div>
+        <strong>{{ r.inside ? 'DENTRO de la geocerca' : 'FUERA de la geocerca' }}</strong>
+        <span>
+          Distancia al centro: {{ formatDistance(r.distance) }} · Radio: {{ radius() }} m · {{ r.inside ? 'margen ' +
+          formatDistance(-r.delta) : 'faltan ' + formatDistance(r.delta) }}
+        </span>
+      </div>
+    </div>
+    } }
+
+    <p class="tap-hint">Al tocar el mapa:</p>
+    <ion-segment class="accent-segment" [value]="tapMode()" (ionChange)="onMode($event.detail.value)">
+      <ion-segment-button value="center">
+        <ion-label>Mover centro</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="test">
+        <ion-label>Probar punto</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+
+    <ion-range
+      class="accent-range"
+      label="Radio"
+      labelPlacement="start"
+      [min]="10"
+      [max]="1000"
+      [step]="10"
+      [pin]="true"
+      [value]="radius()"
+      (ionInput)="onRadius($event.detail.value)"
+    >
+      <ion-note slot="end">{{ radius() }} m</ion-note>
+    </ion-range>
+
+    <div class="button-row">
+      <ion-button size="small" fill="outline" (click)="useMyLocationAsCenter()">
+        <ion-icon name="locate" slot="start"></ion-icon>
+        Centro en mi ubicación
+      </ion-button>
+      <ion-button
+        size="small"
+        class="cta cta--small"
+        [class.cta--go]="!loc.watching()"
+        [class.cta--stop]="loc.watching()"
+        (click)="toggleTracking()"
+      >
+        <ion-icon [name]="loc.watching() ? 'pause' : 'play'" slot="start"></ion-icon>
+        {{ loc.watching() ? 'Detener rastreo' : 'Rastrear en vivo' }}
+      </ion-button>
+    </div>
+
+    @if (testResult(); as t) {
+    <ion-item lines="none" class="test-result">
+      <ion-icon name="radio-button-on-outline" slot="start" [color]="t.inside ? 'success' : 'danger'"></ion-icon>
+      <ion-label>
+        Punto de prueba {{ testPoint()!.lat | number: '1.5-5' }}, {{ testPoint()!.lng | number: '1.5-5' }}
+        <p>{{ t.inside ? 'Está DENTRO' : 'Está FUERA' }} — distancia Haversine {{ formatDistance(t.distance) }}</p>
+      </ion-label>
+    </ion-item>
+    }
+
+    <ion-list class="events-list">
+      <ion-list-header>
+        <ion-label>Eventos de geocerca</ion-label>
+        @if (events().length) {
+        <ion-button (click)="clearEvents()">Limpiar</ion-button>
+        }
+      </ion-list-header>
+      @for (e of events(); track e.time) {
+      <ion-item class="event-item" [class]="'event-item--' + e.type">
+        <ion-icon
+          slot="start"
+          [name]="e.type === 'enter' ? 'enter-outline' : 'exit-outline'"
+          [color]="e.type === 'enter' ? 'success' : 'warning'"
+        ></ion-icon>
+        <ion-label>
+          {{ e.type === 'enter' ? 'Entrada' : 'Salida' }}
+          <p>a {{ formatDistance(e.distance) }} del centro</p>
+        </ion-label>
+        <ion-badge slot="end" color="medium">{{ e.time | date: 'HH:mm:ss' }}</ion-badge>
+      </ion-item>
+      } @empty {
+      <ion-item lines="none">
+        <ion-label class="ion-text-wrap">
+          <p>
+            Activa <strong>Rastrear en vivo</strong> y muévete, o reduce el radio / mueve el centro para provocar una
+            entrada o salida.
+          </p>
+        </ion-label>
+      </ion-item>
+      }
+    </ion-list>
+  </div>
+</ion-content>

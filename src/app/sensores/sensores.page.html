@@ -1,0 +1,114 @@
+<ion-header class="hero-header">
+  <ion-toolbar class="hero-toolbar">
+    <ion-title>Sensores (Motion)</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding page-bg">
+  <ion-button expand="block" class="cta" [class.cta--go]="!running()" [class.cta--stop]="running()" (click)="toggle()">
+    <ion-icon [name]="running() ? 'pause' : 'play'" slot="start"></ion-icon>
+    {{ running() ? 'Detener sensores' : 'Iniciar sensores' }}
+  </ion-button>
+
+  @if (error(); as e) {
+  <ion-card color="warning" role="alert">
+    <ion-card-content>
+      <ion-icon name="warning-outline"></ion-icon>
+      {{ e }}
+    </ion-card-content>
+  </ion-card>
+  } @if (running()) {
+  <p class="sample-rate"><span class="live-dot"></span>{{ sampleRate() }} muestras/s</p>
+  }
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-subtitle>@capacitor/motion · evento "accel"</ion-card-subtitle>
+      <ion-card-title class="card-title-icon">
+        <span class="icon-chip icon-chip--orange"><ion-icon name="pulse-outline"></ion-icon></span>
+        Acelerómetro (m/s²)
+      </ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      @for (axis of ['x', 'y', 'z']; track axis) {
+      <div class="axis" [class]="'axis--' + axis">
+        <span class="axis__name">{{ axis.toUpperCase() }}</span>
+        <div class="axis__track">
+          <div
+            class="axis__bar"
+            [style.left]="bar($any(accel())[axis], 20).left"
+            [style.width]="bar($any(accel())[axis], 20).width"
+          ></div>
+        </div>
+        <span class="axis__value">{{ $any(accel())[axis] | number: '1.2-2' }}</span>
+      </div>
+      }
+      <p class="magnitude">Magnitud: <strong>{{ magnitude() | number: '1.2-2' }} m/s²</strong></p>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card [class.shake]="shaking()">
+    <ion-card-header>
+      <ion-card-subtitle>Detección de sacudidas (umbral 14 m/s²)</ion-card-subtitle>
+      <ion-card-title class="row-between">
+        <span class="card-title-icon">
+          <span class="icon-chip icon-chip--violet"><ion-icon name="phone-portrait-outline"></ion-icon></span>
+          Sacudidas <span class="shake-count">{{ shakes() }}</span>
+        </span>
+        <ion-button size="small" fill="clear" (click)="resetShakes()">Reiniciar</ion-button>
+      </ion-card-title>
+    </ion-card-header>
+  </ion-card>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-subtitle>rotationRate</ion-card-subtitle>
+      <ion-card-title class="card-title-icon">
+        <span class="icon-chip icon-chip--blue"><ion-icon name="sync-outline"></ion-icon></span>
+        Giroscopio (°/s)
+      </ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      @for (axis of ['alpha', 'beta', 'gamma']; track axis) {
+      <div class="axis" [class]="'axis--' + axis">
+        <span class="axis__name">{{ axis === 'alpha' ? 'α' : axis === 'beta' ? 'β' : 'γ' }}</span>
+        <div class="axis__track">
+          <div
+            class="axis__bar"
+            [style.left]="bar($any(gyro())[axis], 300).left"
+            [style.width]="bar($any(gyro())[axis], 300).width"
+          ></div>
+        </div>
+        <span class="axis__value">{{ $any(gyro())[axis] | number: '1.1-1' }}</span>
+      </div>
+      }
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-subtitle>Gravedad + evento "orientation"</ion-card-subtitle>
+      <ion-card-title class="card-title-icon">
+        <span class="icon-chip icon-chip--teal"><ion-icon name="water-outline"></ion-icon></span>
+        Nivel de burbuja
+      </ion-card-title>
+    </ion-card-header>
+    <ion-card-content class="level-wrap">
+      <div class="level">
+        <div class="level__cross"></div>
+        <div
+          class="level__bubble"
+          [style.transform]="'translate(' + bubble().x * 70 + 'px,' + bubble().y * 70 + 'px)'"
+        ></div>
+      </div>
+      <div class="level-data">
+        <p>Inclinación: <strong>{{ tilt().pitch | number: '1.0-0' }}°</strong></p>
+        <p>Rotación lateral: <strong>{{ tilt().roll | number: '1.0-0' }}°</strong></p>
+        <p>
+          α {{ orientation().alpha | number: '1.0-0' }}° · β {{ orientation().beta | number: '1.0-0' }}° · γ {{
+          orientation().gamma | number: '1.0-0' }}°
+        </p>
+      </div>
+    </ion-card-content>
+  </ion-card>
+</ion-content>
